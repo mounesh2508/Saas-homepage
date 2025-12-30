@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shopify – Modern SaaS</title>
+
+<style>
+/* ===== Design Tokens ===== */
+:root {
+  --primary: #7c7cff;
+  --secondary: #a5b4fc;
+  --accent: #ecfeff;
+  --dark: #0f172a;
+  --muted: #64748b;
+  --glass: rgba(255, 255, 255, 0.7);
+  --border-glass: rgba(255, 255, 255, 0.3);
+  --shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  --hover-shadow: 0 25px 60px rgba(124, 124, 255, 0.35);
+}
+
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+/* ===== Navbar ===== */
+header {
+  padding: 22px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+}
+
+nav a {
+  margin-left: 26px;
+  font-weight: 500;
+  color: var(--dark);
+  position: relative;
+  text-decoration: none;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  left: 0;
+  bottom: -6px;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  display: inline-block;
+  transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hover-shadow);
+}
+
+/* ===== Hero ===== */
+.hero {
+  padding: 110px 20px 90px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.hero span {
+  background: linear-gradient(135deg, var(--primary), #6366f1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 0 auto 40px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ===== Features ===== */
+.features {
+  padding: 90px 10%;
+}
+
+.features h2 {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 60px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+}
+
+.feature-card {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-glass);
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-14px);
+  box-shadow: var(--hover-shadow);
+}
+
+.feature-card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: var(--primary);
+}
+
+.feature-card p {
+  color: var(--muted);
+}
+
+/* ===== Pricing ===== */
+.pricing {
+  padding: 100px 10%;
+}
+
+.pricing h2 {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 60px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.price-card {
+  background: white;
+  border-radius: 24px;
+  padding: 45px 30px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.price-card:hover {
+  transform: scale(1.08);
+  box-shadow: var(--hover-shadow);
+}
+
+.price {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 20px 0;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--dark);
+  color: #c7d2fe;
+  text-align: center;
+  padding: 30px;
+  margin-top: 80px;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Shopify</div>
+  <nav>
+    <a href="#">Features</a>
+    <a href="#">Pricing</a>
+    <a href="#" class="btn">Get Started</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Build Your Business with <span>Confidence</span></h1>
+  <p>One modern platform to manage products, customers, and insights — beautifully and effortlessly.</p>
+  <a href="#" class="btn">Start Free Trial</a>
+</section>
+
+<section class="features">
+  <h2>Why Choose Us</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h3>Lightning Setup</h3>
+      <p>Get online in minutes with zero technical hassle.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Secure by Design</h3>
+      <p>Built with enterprise-level security standards.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Smart Analytics</h3>
+      <p>Track growth and make data-driven decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <h2>Simple Pricing</h2>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Free</h3>
+      <div class="price">$0</div>
+      <p>Perfect for individuals</p>
+    </div>
+    <div class="price-card">
+      <h3>Pro</h3>
+      <div class="price">$19/mo</div>
+      <p>Best for startups</p>
+    </div>
+    <div class="price-card">
+      <h3>Business</h3>
+      <div class="price">$49/mo</div>
+      <p>For scaling teams</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Shopify. Crafted with care.
+</footer>
+
+</body>
+</html>
